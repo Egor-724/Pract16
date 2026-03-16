@@ -1,0 +1,69 @@
+﻿<Window x:Class="Практическая_16.AddEditProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практическая_16"
+        mc:Ignorable="d"
+        Loaded="Window_Loaded"
+        Title="Добавление / Редактирование"
+        Height="500"
+        Width="350"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="Название"/>
+        <TextBox Grid.Row="1" x:Name="tbProductName"
+                 Text="{Binding ProductName}"/>
+
+        <Label Grid.Row="2" Content="Цена"/>
+        <TextBox Grid.Row="3" x:Name="tbPrice"
+                 Text="{Binding Price}"/>
+
+        <Label Grid.Row="4" Content="Дата поступления"/>
+        <DatePicker Grid.Row="5"
+                    SelectedDate="{Binding DateOfReceipt}"/>
+
+        <Label Grid.Row="6" Content="Номер партии"/>
+        <TextBox Grid.Row="7"
+                 Text="{Binding BatchNumber}"/>
+
+        <Label Grid.Row="8" Content="Компания покупателя"/>
+        <TextBox Grid.Row="9"
+                 Text="{Binding BuyerCompanyName}"/>
+
+        <StackPanel Grid.Row="10"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+
+            <Button x:Name="btnAddEdit"
+                    Width="120"
+                    Margin="5"
+                    Click="btn_AddEdit_Click"
+                    Content="Добавить"/>
+
+            <Button Width="120"
+                    Margin="5"
+                    Click="btnCancel_Click"
+                    Content="Отмена"/>
+
+        </StackPanel>
+
+    </Grid>
+</Window>

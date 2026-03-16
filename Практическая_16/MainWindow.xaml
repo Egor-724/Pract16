@@ -1,0 +1,137 @@
+﻿<Window x:Class="Практическая_16.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практическая_16"
+        Loaded="Window_Loaded"
+        mc:Ignorable="d"
+        Title="Практическая 16" Height="450" Width="900">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0">
+            <MenuItem Header="Команды">
+
+                <MenuItem Header="Добавить запись"
+                      Click="btn_add_Click"/>
+
+                <MenuItem Header="Редактировать запись"
+                      Click="btn_edit_Click"/>
+
+                <MenuItem Header="Удалить запись"
+                      Click="btnDelete_Click"/>
+            </MenuItem>
+        </Menu>
+        <StackPanel Grid.Row="0"
+            Orientation="Horizontal"
+            Margin="67,0,0,0"
+            HorizontalAlignment="Left">
+
+    <Label Content="Поиск по названию:"
+           VerticalAlignment="Center"/>
+
+    <TextBox x:Name="tbFind"
+             Width="200"
+             Margin="5"/>
+
+    <Button Content="Найти"
+            Width="100"
+            Height="25"
+            Click="btnFind_Click"/>
+
+</StackPanel>
+        <StackPanel Grid.Row="0"
+            Orientation="Horizontal"
+            Margin="500,0,0,0"
+            HorizontalAlignment="Left">
+
+            <Label Content="Фильтр по названию:"
+           VerticalAlignment="Center" Width="125"/>
+
+            <TextBox x:Name="tbFiltered"
+             Width="110"
+             Margin="5"/>
+
+            <Button Content="Фильтр"
+            Width="100"
+            Height="25"
+            Click="btnFiltered_Click"/>
+
+        </StackPanel>
+        <!-- Таблица -->
+        <DataGrid x:Name="DataGrid1" Grid.Row="1"
+             AutoGenerateColumns="False"  IsReadOnly="True">
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Width="50"
+                            Header="ID"
+                            Binding="{Binding Id}"/>
+
+                <DataGridTextColumn Width="150"
+                            Header="Название продукта"
+                            Binding="{Binding ProductName}"/>
+
+                <DataGridTextColumn Width="80"
+                            Header="Цена"
+                            Binding="{Binding Price}"/>
+
+                <DataGridTextColumn Width="120"
+                            Header="Дата поступления"
+                            Binding="{Binding DateOfReceipt, StringFormat=d}"/>
+
+                <DataGridTextColumn Width="120"
+                            Header="Номер партии"
+                            Binding="{Binding BatchNumber}"/>
+
+                <DataGridTextColumn Width="100"
+                            Header="Размер партии"
+                            Binding="{Binding BatchSize}"/>
+
+                <DataGridTextColumn Width="150"
+                            Header="Компания покупателя"
+                            Binding="{Binding BuyerCompanyName}"/>
+
+                <DataGridTextColumn Width="120"
+                            Header="Проданная партия"
+                            Binding="{Binding SizeOfTheBatchSold}"/>
+
+                <DataGridTextColumn Width="100"
+                            Header="Цена за единицу"
+                            Binding="{Binding UnitPrice}"/>
+
+                <DataGridTextColumn Width="120"
+                            Header="Дата продажи"
+                            Binding="{Binding DateOfSale, StringFormat=d}"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+
+
+
+        <!-- Панель кнопок -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+
+            <Button Content="Добавить запись"
+                    Width="140"
+                    Margin="5" Click="btn_add_Click"/>
+
+            <Button Content="Редактировать запись"
+                    Width="160"
+                    Margin="5" Click="btn_edit_Click"/>
+
+            <Button Content="Удалить запись"
+                    Width="140"
+                    Margin="5" Click="btnDelete_Click"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
